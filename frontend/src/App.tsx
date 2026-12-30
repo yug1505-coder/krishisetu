@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AuthPage } from './components/AuthPage';
 import { Layout, type NavTab } from './components/Layout';
+import { DashboardView } from './components/DashboardView';
+import { CropsView } from './components/CropsView';
+import { KnowledgeView } from './components/KnowledgeView';
+import { ScansView } from './components/ScansView';
 
 function AppContent() {
   const { user, loading } = useAuth();
@@ -21,14 +25,10 @@ function AppContent() {
 
   return (
     <Layout activeTab={activeTab} onSelectTab={setActiveTab}>
-      <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-        <h2 className="text-xl font-semibold text-slate-900 capitalize mb-2">
-          {activeTab}
-        </h2>
-        <p className="text-sm text-slate-600">
-          Welcome, {user.name}. Select a section from the navigation bar to manage your farm.
-        </p>
-      </div>
+      {activeTab === 'dashboard' && <DashboardView onNavigate={setActiveTab} />}
+      {activeTab === 'crops' && <CropsView />}
+      {activeTab === 'knowledge' && <KnowledgeView />}
+      {activeTab === 'scans' && <ScansView />}
     </Layout>
   );
 }
