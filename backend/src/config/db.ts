@@ -56,10 +56,14 @@ export async function initDb(): Promise<void> {
         id SERIAL PRIMARY KEY,
         user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
         crop_id INTEGER REFERENCES crops(id) ON DELETE SET NULL,
-        image_path TEXT NOT NULL,
-        diagnosis TEXT,
+        image_url TEXT,
+        notes TEXT,
+        symptoms TEXT,
+        disease_name VARCHAR(255),
         confidence REAL,
-        recommendations TEXT,
+        severity VARCHAR(50),
+        treatment TEXT,
+        prevention TEXT,
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       );
     `);
