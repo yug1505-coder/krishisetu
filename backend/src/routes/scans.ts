@@ -103,7 +103,8 @@ async function runDiagnosis(input: {
       `Image URL: ${input.imageUrl || 'None provided'}`,
     ].join('\n');
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const model = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').replace(/^models\//, '');
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -116,8 +117,12 @@ async function runDiagnosis(input: {
     });
 
     if (!response.ok) {
-      throw new Error(`Gemini diagnosis request failed with status ${response.status}`);
-    }
+      const errBody = await response.text();
+      const safeUrl = url.replace(/key=[^&]+/, 'key=REDACTED');
+      throw new Error(
+      `Gemini diagnosis request failed with status ${response.status} on ${safeUrl}: ${errBody}`
+  );
+}
 
     const data = (await response.json()) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
