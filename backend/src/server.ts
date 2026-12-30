@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import { initDb } from './config/db';
 import authRouter from './routes/auth';
+import cropsRouter from './routes/crops';
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
@@ -20,6 +21,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/auth', authRouter);
+app.use('/api/crops', cropsRouter);
 
 async function start(): Promise<void> {
   try {

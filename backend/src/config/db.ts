@@ -44,8 +44,8 @@ export async function initDb(): Promise<void> {
         user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
         name VARCHAR(255) NOT NULL,
         variety VARCHAR(255),
-        planted_at DATE,
-        location VARCHAR(255),
+        planted_date DATE,
+        area_acres NUMERIC(10, 2),
         status VARCHAR(50) NOT NULL DEFAULT 'active',
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       );
