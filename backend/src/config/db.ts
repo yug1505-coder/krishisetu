@@ -20,7 +20,9 @@ export async function initDb(): Promise<void> {
       CREATE TABLE IF NOT EXISTS documents (
         id SERIAL PRIMARY KEY,
         title VARCHAR(255) NOT NULL,
-        filename VARCHAR(255) NOT NULL,
+        category VARCHAR(100),
+        content TEXT,
+        filename VARCHAR(255),
         mime_type VARCHAR(120),
         uploaded_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
